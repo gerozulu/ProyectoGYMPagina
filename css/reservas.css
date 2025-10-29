@@ -1,0 +1,179 @@
+/* ===========================
+   RESERVAS – Estilos Spartan Elite
+   =========================== */
+
+:root {
+  --color-bg: #111;
+  --color-panel: #181818;
+  --color-border: #333;
+  --color-text: #fff;
+  --color-text-soft: #bbb;
+  --color-accent: #e60000;
+  --radius: 10px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Poppins", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ========== TAB BAR ========== */
+
+.tab-header {
+  display: flex;
+  justify-content: center;
+  margin: 20px auto;
+  gap: 12px;
+}
+
+.tab-button {
+  background: #181818;
+  padding: 10px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--color-text-soft);
+  transition: all 0.3s ease-in-out;
+}
+
+.tab-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.tab-button.active {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ========== TAB CONTENT ========== */
+
+.tab-content {
+  display: none;
+  background: var(--color-panel);
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-top: 20px;
+  border: 1px solid var(--color-border);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ========== FORMULARIOS ========== */
+
+form {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+input,
+select {
+  background: #111;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 10px;
+  border-radius: var(--radius);
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-accent);
+}
+
+.btn {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #990000;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+/* ========== AGENDA LIST ========== */
+
+#agendaList {
+  margin-top: 20px;
+}
+
+#agendaList ul {
+  list-style: none;
+  padding: 0;
+}
+
+#agendaList li {
+  background: #111;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+#agendaList li strong {
+  color: var(--color-accent);
+}
+
+/* ========== TABLA REPORTES ========== */
+
+table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #1c1c1c;
+}
+
+.estado {
+  font-weight: 600;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 700px) {
+  .tab-header {
+    flex-wrap: wrap;
+  }
+}

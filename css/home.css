@@ -1,0 +1,4 @@
+/* home.css - tweaks */
+.slider-controls{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.small{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:6px 10px;border-radius:6px;color:#fff}
+.small:hover{background:#e60000}

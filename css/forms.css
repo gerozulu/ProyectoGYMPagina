@@ -1,0 +1,4 @@
+/* forms.css - auth styles */
+.auth-page{padding:40px 0}
+.form{max-width:520px;margin:0 auto}
+.confirm{background:#990000;color:#fff;padding:12px;border-radius:8px;text-align:center}

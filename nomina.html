@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Gestión de Nómina</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/nomina.css">
+</head>
+<body>
+        <header class='site-header'>
+        <div class='container header-inner'>
+            <div class='brand'><img
+                    src='./assets/icons/Spartanelitetraining.jpg'
+                    class='logo' />
+                <div class='brand-text'>
+                    <div class='site-title'>Spartan Elite</div>
+                </div>
+            </div>
+            <nav class='nav'>
+                <ul class='nav-list'>
+                
+                    <li><a href='nomina.html' class='active'>Nomina</a></li>
+                    <li><a href="admin.html">admin</a></li>
+                </ul>
+            </nav>
+            <div class='header-controls'><a href='index.html' class='btn btn-ghost'>Nomina</a><button
+                    id='menu-toggle' class='hamburger'>☰</button></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Sistema de Gestión de Nómina y Personal</h1>
+            <p>Control de horas trabajadas y generación de recibos</p>
+        </div>
+
+        <div class="nomina-grid">
+
+            <section class="nomina-card">
+                <h2>Registro de Horas</h2>
+                <form id="horasForm">
+                    <div class="form-group">
+                        <label for="empleadoId">ID de Empleado:</label>
+                        <input type="text" id="empleadoId" required placeholder="Ej: E-001">
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaTrabajada">Fecha:</label>
+                        <input type="date" id="fechaTrabajada" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="horas">Horas Registradas:</label>
+                        <input type="number" id="horas" min="0.5" step="0.5" required placeholder="Ej: 8">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Registrar Horas</button>
+                </form>
+
+                <h3 style="margin-top: 30px; color: var(--color-texto);">Horas Registradas Recientes:</h3>
+                <div id="registroHorasRecientes">
+                    <p style="color: #999;">No hay registros recientes.</p>
+                </div>
+            </section>
+
+            <section class="nomina-card">
+                <h2>Generar Recibo de Nómina</h2>
+                <form id="generarNominaForm">
+                    <div class="form-group">
+                        <label for="empleadoNomina">Seleccionar Empleado:</label>
+                        <select id="empleadoNomina" class="form-control" required style="width: 100%; padding: 10px; background-color: var(--color-primario); color: var(--color-texto); border: 1px solid var(--color-secundario); border-radius: 5px;">
+                            <option value="">-- Selecciona --</option>
+                            <option value="1">Javier R. (Entrenador)</option>
+                            <option value="2">Laura M. (Administradora)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="periodoNomina">Periodo de Pago:</label>
+                        <input type="month" id="periodoNomina" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Calcular Nómina</button>
+                </form>
+
+                <div id="reciboResultado" style="margin-top: 30px;">
+                    <h3>Recibo de Pago</h3>
+                    <div>
+                        <p><strong>Empleado:</strong> <span id="reciboEmpleado">N/A</span></p>
+                        <p><strong>Período:</strong> <span id="reciboPeriodo">N/A</span></p>
+                        <hr style="border-color: #333; margin: 10px 0;">
+                        <ul class="receipt-list">
+                            <li><span>Horas Totales:</span> <span id="reciboHoras">0</span></li>
+                            <li><span>Tarifa por Hora:</span> <span id="reciboTarifa">$15.00</span></li>
+                            <li><span>Salario Bruto:</span> <span id="reciboBruto">$0.00</span></li>
+                            <li><span>Deducción Impuestos (10%):</span> <span id="reciboImpuestos">$0.00</span></li>
+                            <li class="total-row"><span>SALARIO NETO:</span> <span id="reciboNeto">$0.00</span></li>
+                        </ul>
+                    </div>
+                     <button class="btn" onclick="imprimirRecibo()" style="width: 100%; margin-top: 15px; background-color: green;">Imprimir/Guardar PDF</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+
+    <script src="./js/main.js"></script>
+    <script src="./js/nomina.js"></script>
+</body>
+</html>

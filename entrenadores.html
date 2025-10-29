@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <title>Entrenadores - Spartan Elite</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/entrenadores.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="./assets/icons/Spartanelitetraining.jpg" class="logo" alt="Logo Spartan" />
+        <div class="brand-text">
+          <div class="site-title">Spartan Elite</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+           <li><a href="compras.html">Compras</a></li>
+          <li><a href='nosotros.html'>Nosotros</a></li>
+          <li><a href='planes.html'>Planes</a></li>
+          <li><a href='entrenadores.html'>Entrenadores</a></li>
+          <li><a href='galeria.html'>Galería</a></li>
+          <li><a href='contacto.html'>Contacto</a></li>
+
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <a href="registro.html" class="btn btn-ghost">Crear cuenta</a>
+        <button id="menu-toggle" class="hamburger">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Entrenadores</h2>
+    <p class="lead">Lista de entrenadores y perfiles.</p>
+
+    <section class="trainers container fade-in">
+      <h3 class="section-title">
+        Entrenadores <span class="small">(<span id="user-counter">0</span> miembros activos)</span>
+      </h3>
+
+      <div class="trainers-grid">
+        <div class="gallery-grid">
+          <img src="./assets/icons/CR7 spartan elite training.png" alt="Carlos R." />
+          <h4>Carlos R.</h4>
+          <p>Especialidad: Fuerza</p>
+          <button class="btn btn-outline btn-trainer" data-id="Carlos R.">Ver perfil</button>
+        </div>
+
+        <div class="gallery-grid">
+          <img src="./assets/icons/Kobe bryant spartan elite training.png" alt="Kobe L." />
+          <h4>Kobe L.</h4>
+          <p>Especialidad: Cardio</p>
+          <button class="btn btn-outline btn-trainer" data-id="Kobe L.">Ver perfil</button>
+        </div>
+
+        <div class="gallery-grid">
+          <img src="./assets/icons/Neymar jr spartan elite training.png" alt="Julián M." />
+          <h4>Julián M.</h4>
+          <p>Especialidad: Deporte</p>
+          <button class="btn btn-outline btn-trainer" data-id="Julián M.">Ver perfil</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials container fade-in">
+      <h3 class="section-title">Testimonios</h3>
+      <div class="test-list">
+        <div class="test-card">
+          <p>"Mejoré mi resistencia en 3 meses."</p>
+          <footer>— Ana G.</footer>
+        </div>
+        <div class="test-card">
+          <p>"Los entrenadores son muy profesionales."</p>
+          <footer>— Diego R.</footer>
+        </div>
+        <div class="test-card">
+          <p>"Entrenamientos claros y efectivos."</p>
+          <footer>— Laura M.</footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 🔻 MODAL DE PERFIL 🔻 -->
+  <div id="trainerModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <img id="trainerImg" src="" alt="Entrenador">
+      <h3 id="trainerName"></h3>
+      <p><strong>Especialidad:</strong> <span id="trainerSpecialty"></span></p>
+      <p id="trainerDescription"></p>
+    </div>
+  </div>
+  <!-- 🔺 FIN MODAL 🔺 -->
+
+ <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <div class='footer-left'><img
+          src='https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=80'
+          class='logo small' />
+        <div>© <span id='year'></span> Spartan Elite Training</div>
+      </div>
+      <div class='footer-center'>
+        <nav><a href='index.html'>Inicio</a> <a href='nosotros.html'>Nosotros</a> <a href='planes.html'>Planes</a></nav>
+      </div>
+      <div class='footer-right'>
+        <p class='small'>Horario: Lun - Vie 5:00 - 22:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/entrenadores.js"></script>
+</body>
+</html>

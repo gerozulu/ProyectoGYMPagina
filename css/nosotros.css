@@ -1,0 +1,30 @@
+/* nosotros.css - Spartan Elite */
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+body{background:#111;color:#fff;line-height:1.6;}
+
+main.container{padding:40px 0;}
+h3{color:#e60000;margin-bottom:12px;text-align:center;}
+p{color:#ccc;margin-bottom:14px;text-align:justify;max-width:800px;margin-inline:auto;}
+
+strong{color:#fff;}
+em{color:#e60000;}
+
+.mission-section, .vision-section{
+  background:#0f0f0f;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.6);
+  margin-top:20px;
+}
+
+.site-footer{
+  background:#000;
+  color:#aaa;
+  text-align:center;
+  padding:20px;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+@media(max-width:700px){
+  p{padding:0 10px;}
+}

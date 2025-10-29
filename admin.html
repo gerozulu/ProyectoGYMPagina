@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel Admin - Spartan Elite</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+  <!-- 🔸 Verificación de rol -->
+  <script>
+    const role = localStorage.getItem("userRole");
+    if (role !== "admin") {
+      alert("Acceso restringido. Debes iniciar sesión como administrador.");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- 🔹 Contenedor principal -->
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./assets/icons/Spartanelitetraining.jpg" class="logo" alt="Spartan Logo">
+        <h2>Spartan Admin</h2>
+      </div>
+
+      <ul>
+        <li class="active" data-section="dashboard">📊 Dashboard</li>
+        <li data-section="usuarios">👥 Usuarios</li>
+        <li data-section="planes">💪 Planes</li>
+        <li><a href="nomina.html">💼 Nómina</a></li>
+        <li><a href="#" onclick="cerrarSesion()">🚪 Cerrar sesión</a></li>
+      </ul>
+
+      <script>
+        function cerrarSesion() {
+          localStorage.removeItem("userRole");
+          Swal.fire({
+            icon: 'success',
+            title: 'Sesión cerrada correctamente',
+            showConfirmButton: false,
+            timer: 1500
+          });
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1600);
+        }
+      </script>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="content">
+      <!-- Dashboard -->
+      <section id="dashboard" class="admin-section active">
+        <h2>Panel General</h2>
+        <div class="cards">
+          <div class="card"><h3>Usuarios</h3><p id="totalUsuarios">0 registrados</p></div>
+          <div class="card"><h3>Planes</h3><p id="totalPlanes">0 activos</p></div>
+          <div class="card"><h3>Reservas</h3><p id="totalReservas">0 totales</p></div>
+          <div class="card"><h3>Nómina</h3><p id="totalNomina">0 empleados</p></div>
+        </div>
+      </section>
+
+      <!-- Usuarios -->
+      <section id="usuarios" class="admin-section hidden">
+        <h3>Gestión de Usuarios</h3>
+        <button class="btn add" id="btnAgregarUsuario">+ Agregar usuario</button>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tablaUsuarios"></tbody>
+        </table>
+      </section>
+
+      <!-- Planes -->
+      <section id="planes" class="admin-section hidden">
+        <h3>Gestión de Planes</h3>
+        <button class="btn add" id="btnAgregarPlan">+ Agregar plan</button>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Precio (COP)</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tablaPlanes"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts principales -->
+  <script src="js/admin-proteccion.js"></script>
+  <script src="js/admin-ui.js"></script>
+  <script src="js/admin-crud.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* planes.css - estilo moderno y oscuro para los planes Spartan */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.plan-card {
+  background: #0f0f0f;
+  border-radius: 10px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
+}
+
+.plan-card h3 {
+  color: #e60000;
+  margin-bottom: 10px;
+}
+
+.plan-card p {
+  color: #ccc;
+  margin-bottom: 12px;
+}
+
+.plan-card ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.plan-card ul li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price {
+  color: #fff;
+  font-weight: 700;
+  margin: 10px 0 16px;
+}
+
+.plan-card.basico {
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.plan-card.intermedio {
+  border: 2px solid #e60000;
+}
+
+.plan-card.avanzado {
+  border: 2px solid #990000;
+}
+
+.featured {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 26px rgba(230, 0, 0, 0.3);
+}
+
+/* CTA Section */
+.cta-join {
+  background: linear-gradient(90deg, #121212, #0b0b0b);
+  border-top: 2px solid #e60000;
+  border-bottom: 2px solid #e60000;
+  text-align: center;
+  padding: 40px 0;
+  margin-top: 30px;
+}
+
+.cta-join h3 {
+  color: #e60000;
+  margin-bottom: 10px;
+}
+
+.cta-join p {
+  color: #d0d0d0;
+  margin-bottom: 16px;
+}
+
+/* Responsivo */
+@media (max-width: 700px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compras - Spartan Elite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/compras.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+<header class='site-header'>
+    <div class='container header-inner'>
+      <div class='brand'><img
+          src='./assets/icons/Spartanelitetraining.jpg'
+          class='logo' alt='logo' />
+        <div class='brand-text'>
+          <div class='site-title'>Spartan Elite</div>
+          <div class='slogan'>Entrena como un espartano, vive como un guerrero.</div>
+        </div>
+      </div>
+      <nav id='main-nav' class='nav'>
+        <ul class='nav-list'>
+          <li><a href='index.html' class='active'>Inicio</a></li>
+          <li><a href="compras.html">Compras</a></li>
+          <li><a href='nosotros.html'>Nosotros</a></li>
+          <li><a href='planes.html'>Planes</a></li>
+          <li><a href='entrenadores.html'>Entrenadores</a></li>
+          <li><a href='galeria.html'>Galería</a></li>
+          <li><a href='contacto.html'>Contacto</a></li>
+
+
+        </ul>
+      </nav>
+      <div class='header-controls'><a href='registro.html' class='btn btn-ghost'>Crear cuenta</a><button
+          id='menu-toggle' class='hamburger'>☰</button></div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <h2>🛍️ Compras</h2>
+    <p class="lead">Selecciona tus productos y completa tu pedido.</p>
+
+    <!-- MENSAJE -->
+    <div id="msgBox" class="msg hidden"></div>
+
+    <!-- PRODUCTOS -->
+    <div class="shop-grid">
+      <div class="product-card">
+        <img src="./assets/icons/proteina spartan.png" alt="Proteína">
+        <h4>Proteína Whey</h4>
+        <p>$120.000</p>
+        <button class="btn btn-primary add-to-cart" data-name="Proteína Whey" data-price="120000">Añadir al carrito</button>
+        <button class="btn btn-outline buy-now" data-name="Proteína Whey" data-price="120000">Comprar ahora</button>
+      </div>
+      
+       <div class="product-card">
+        <img src="./assets/icons/Camisa deportiva spartan.png" alt="Camisa Deportiva">
+        <h4>Camisa Spartan</h4>
+        <p>$100.000</p>
+        <button class="btn btn-primary add-to-cart" data-name="Camisa Deportiva" data-price="100000">Añadir al carrito</button>
+        <button class="btn btn-outline buy-now" data-name="Camisa Deportiva" data-price="100000">Comprar ahora</button>
+      </div>
+      <div class="product-card">
+        <img src="./assets/icons/Sudadera deportiva spartan.png" alt="Sudadera Deportiva">
+        <h4>Sudadera Spartan</h4>
+        <p>$100.000</p>
+        <button class="btn btn-primary add-to-cart" data-name="Sudadera Deportiva" data-price="100000">Añadir al carrito</button>
+        <button class="btn btn-outline buy-now" data-name="Sudadera Deportiva" data-price="100000">Comprar ahora</button>
+      </div>
+      <ul></ul>
+      <div class="product-card">
+        <img src="./assets/icons/Pantaloneta deportiva spartan.png" alt="Pantaloneta">
+        <h4>Pantaloneta Spartan</h4>
+        <p>$100.000</p>
+        <button class="btn btn-primary add-to-cart" data-name="Pantaloneta" data-price="100000">Añadir al carrito</button>
+        <button class="btn btn-outline buy-now" data-name="Pantaloneta" data-price="100000">Comprar ahora</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="./assets/icons/creatina spartan.png" alt="Queratina">
+        <h4>Queratina Premium</h4>
+        <p>$95.000</p>
+        <button class="btn btn-primary add-to-cart" data-name="Queratina Premium" data-price="95000">Añadir al carrito</button>
+        <button class="btn btn-outline buy-now" data-name="Queratina Premium" data-price="95000">Comprar ahora</button>
+      </div>
+
+      <div class="product-card">
+        <img src="./assets/icons/energisante spartan.png" alt="Bebida Energizante">
+        <h4>Bebida Energizante</h4>
+        <p>$8.000</p>
+        <button class="btn btn-primary add-to-cart" data-name="Bebida Energizante" data-price="8000">Añadir al carrito</button>
+        <button class="btn btn-outline buy-now" data-name="Bebida Energizante" data-price="8000">Comprar ahora</button>
+      </div>
+    </div>
+
+    <!-- CARRITO -->
+    <section class="cart-section">
+      <h3>🧾 Carrito</h3>
+      <ul id="cart-list"></ul>
+      <p><strong>Total:</strong> $<span id="cart-total">0</span></p>
+      <button id="confirm-order" class="btn btn-primary">Confirmar pedido</button>
+      <button id="clear-cart" class="btn btn-outline">Vaciar carrito</button>
+    </section>
+
+    <!-- MÉTODO DE PAGO -->
+    <section id="payment-section" class="hidden">
+      <h3>💳 Método de pago</h3>
+      <select id="payment-method" class="form-input">
+        <option value="">Seleccione un método</option>
+        <option value="tarjeta">Tarjeta de crédito</option>
+        <option value="nequi">Nequi</option>
+        <option value="efectivo">Efectivo</option>
+      </select>
+
+      <!-- FORMULARIO TARJETA -->
+      <div id="payment-tarjeta" class="payment-form hidden">
+        <h4>Pago con Tarjeta</h4>
+        <input type="text" id="card-number" placeholder="Número de tarjeta (16 dígitos)" maxlength="19" />
+        <input type="text" id="card-name" placeholder="Nombre del titular" />
+        <input type="text" id="card-exp" placeholder="MM/AA" maxlength="5" />
+        <input type="text" id="card-cvv" placeholder="CVV (3 dígitos)" maxlength="3" />
+      </div>
+
+      <!-- FORMULARIO NEQUI -->
+      <div id="payment-nequi" class="payment-form hidden">
+        <h4>Pago con Nequi</h4>
+        <input type="text" id="nequi-number" placeholder="Número de Nequi (10 dígitos)" maxlength="10" />
+      </div>
+
+      <!-- FORMULARIO EFECTIVO -->
+      <div id="payment-efectivo" class="payment-form hidden">
+        <h4>Pago en Efectivo</h4>
+        <p>Podrás pagar al momento de recoger tu pedido en el gimnasio 🏋️‍♂️</p>
+      </div>
+
+      <button id="generate-invoice" class="btn btn-primary">Generar factura</button>
+    </section>
+
+    <!-- FACTURA -->
+    <section id="invoice-section" class="hidden">
+      <h3>Factura generada ✅</h3>
+      <div id="invoice-details"></div>
+
+      <form id="send-email-form" class="form">
+        <label for="email">Enviar factura al correo:</label>
+        <input type="email" id="email" placeholder="tucorreo@ejemplo.com" required />
+        <button type="submit" class="btn btn-outline">Enviar factura</button>
+      </form>
+
+      <p id="email-confirm" class="small hidden">Factura enviada correctamente ✅</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+ <footer class='site-footer'>
+    <div class='container footer-inner'>
+      <div class='footer-left'><img
+          src='https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=80'
+          class='logo small' />
+        <div>© <span id='year'></span> Spartan Elite Training</div>
+      </div>
+      <div class='footer-center'>
+        <nav><a href='index.html'>Inicio</a> <a href='nosotros.html'>Nosotros</a> <a href='planes.html'>Planes</a></nav>
+      </div>
+      <div class='footer-right'>
+        <p class='small'>Horario: Lun - Vie 5:00 - 22:00</p>
+      </div>
+    </div>
+  </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/funcionesCarrito.js"></script>
+<script src="js/compras.js"></script>
+
+
+
+</body>
+</html>
